@@ -842,10 +842,10 @@ button {
 
 .photoGiftCard {
 
-    width: 95vw;
+    width: 96vw;
     max-width: none;
     box-sizing: border-box;
-    height: 750px;
+    height: 780px;
     padding: 40px 35px 30px;
 
     background-image: url("photo-background.jpg");
