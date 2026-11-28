@@ -1,0 +1,3267 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+    background: linear-gradient(
+
+    135deg,
+    #080018,
+    #160b3d,
+    #05000f,
+    #10052d
+
+    );
+
+    background-size: 300% 300%;
+    animation: darkBackground 12s ease-in-out infinite;
+
+    text-align: center;
+}
+
+@keyframes darkBackground {
+
+    0% {
+
+        background-position: 0% 50%;
+
+    }
+
+    50% {
+
+        background-position: 100% 50%;
+
+    }
+
+    100% {
+
+        background-position: 0% 50%;
+
+    }
+
+}
+
+@keyframes cardGlow {
+
+    0%, 100% {
+        box-shadow:
+            0 0 15px rgba(120, 80, 255, 0.25),
+            0 0 35px rgba(80, 50, 200, 0.30);
+
+    }
+
+    50% {
+        box-shadow:
+            0 0 22px rgba(120, 80, 255, 0.48),
+            0 0 50px rgba(80, 50, 200, 0.30);
+
+    }
+
+}
+
+h1 {
+    color: #e1dbdb;
+    font-size: 40px;
+}
+
+p {
+    color: #f3eded;
+    font-size: 20px;
+}
+
+button {
+    margin-top: 20px;
+
+    padding: 15px 30px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: #4ea6c8;
+    color: white;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.hidden {
+     
+    display: none;
+
+}
+
+#giftMessage {
+
+    margin-top: 30px;
+    padding: 10px;
+    background: rgb(254, 252, 252);
+    border-radius: 20px;
+    animation: popIn 0.8s ease, cardGlow 4s ease-in-out infinite;
+
+}
+
+#giftMessage h2 {
+
+    color: #feffd9;
+
+}      
+
+@keyframes popIn {
+    
+    0% {
+
+        transform: scale(0.);
+        opacity: 0;
+
+    }
+
+    70% {
+  
+        transform: scale(1.08);
+        opacity: 1;
+
+    }
+    
+    100%{
+        transform: scale(1);
+        opacity: 1;
+
+    }
+
+}
+
+#giftMessage {
+
+    width: 350px;
+    text-align: center;
+    background: rgba(39, 21, 174, 0.982);
+    padding: 90px 60px 30px;
+    border-radius: 20px;
+
+    box-shadow: 
+        0 0 15px rgba(120, 80, 255, 0.25),
+        0 0 35px rgba(80, 50, 200, 0.18),
+        0 18px 45px rgba(0, 0, 0, 0.35);
+
+    animation: popIn 0.8s ease, cardGlow 4s ease-in-out infinite;
+
+}
+
+.confetti-piece {
+
+    position: fixed;
+    top: 0;
+    font-size: 30px;
+    z-index: 9999;
+    animation: confettieFall 3s ease-out forwards;
+
+}
+
+@keyframes confettieFall {
+    
+    from {
+
+      
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0;
+
+        
+    }
+
+    to {
+
+        transform: translate(var(--moveX), 100vh) rotate(720deg);
+        opacity: 0;
+        
+    }
+
+}
+
+.miniGift {
+
+    font-size: 60px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    
+    animation: giftPulse 1.2s ease-in-out infinite !important;
+
+}
+
+.miniGiftBox:nth-of-type(1) .miniGift {
+
+    animation-delay: 1s;
+
+}
+
+.miniGiftBox:nth-of-type(2) .miniGift {
+
+    animation-delay: 1.4s;
+
+}
+
+.miniGiftBox:nth-of-type(3) .miniGift {
+
+    animation-delay: 1.8s;
+
+}
+
+#giftMessage:not(.hidden) .miniGift {
+
+    opacity: 1;
+    transform: scale(1);
+    animation: miniGiftPop 0.6s ease forwards;
+
+}
+
+#giftMessage:not(.hidden) .miniGiftButton {
+
+    opacity: 1;
+    visibility: visible;
+
+}
+
+.miniGift:nth-child(1) {
+
+    animation-delay: 0.2s;
+
+}
+
+.miniGift:nth-child(2) {
+
+    animation-delay: 0.4s;
+
+}
+
+.miniGift:nth-child(3) {
+
+    animation-delay: 0.6s;
+
+}
+
+@keyframes miniGiftPop {
+
+    0% {
+
+        transform: scale(0.5);
+        opacity: 0;
+
+    }
+
+    70% {
+
+        transform: scale(1.15);
+        opacity: 0;
+
+    }
+
+    100% {
+
+        transform: scale(1);
+        opacity: 1;
+
+    }
+
+}
+
+#middleGift {
+
+    cursor: pointer;
+
+}
+
+.photoPopup {
+
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+
+}
+
+.photoPopup img {
+
+    width: 300px;
+    max-width: 80%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    display: block;
+
+}
+
+.miniGiftBox {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100px;
+    min-width: 100px;
+    flex: 0 0 100px;
+    position: relative;
+    gap: 15px;
+  
+}
+
+.miniGiftButton {
+
+    margin-top: 5px;
+    padding: 6px 12px;
+    border: none;
+
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6d5dfc, #8b5cf6);
+
+    box-shadow:
+        0 0 5px rgba(255, 100, 180, 0.25),
+        0 0 10px rgba(120, 80, 255, 0.15);
+
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: all 0.25s ease;
+
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+
+    animation: buttonGlow 3s ease-in-out infinite;
+
+} 
+
+.miniGiftButton:hover {
+    box-shadow:
+
+        0 0 12px rgba(255, 100, 180, 0.45),
+        0 0 25px rgba(120, 80, 255, 0.30);
+
+    transform: translateY(-2.5px);  
+    
+    background: linear-gradient(135deg, #806dff, #a06bff);
+
+}
+
+@keyframes buttonGlow {
+
+    0%, 100% {
+
+        box-shadow:
+            0 0 8px rgba(255, 100, 180, 0.25),
+            0 0 18px rgba(120, 80, 255, 0.15);
+
+    }
+
+    50% {
+
+        box-shadow:
+            0 0 12px rgba(255, 100, 180, 0.4),
+            0 0 25px rgba(120, 80, 255, 0.3);
+
+    }
+    
+}
+
+.miniGiftButton:active {
+
+    transform: translateY(1px) scale(0.97);
+
+}
+ 
+#giftArea {
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    margin-top: 25px;
+
+}
+
+#extraGifts {
+
+    width: 280px;
+    min-width: 280px;
+    flex: 0 0 300px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 80px);
+    gap: 25px;
+
+    justify-content: center;
+    align-items: start;
+
+}
+
+#giftMessage:not(.hidden) #extraGifts {
+
+    display: flex;
+
+}
+
+#giftMessage {
+
+    width: 850px;
+    max-width: 90vw;
+    box-sizing: border-box;
+
+}
+
+#heartPopup {
+
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    background-image: url("heart-background.jpg");
+    background-size: cover;
+    background-position: center;
+    
+    z-index: 1000;
+
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  
+}
+
+#heartPopup.opening {
+
+    display: flex;
+    opacity: 1;
+
+}
+
+#heartPopup.closing {
+
+    display: flex;
+    opacity: 0;
+
+}
+
+#heartPopup.heartCreation {
+
+    background: white;
+    width: 300px;
+    min-height: 300px;
+    border-radius: 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+    box-sizing: border-box;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+
+}
+
+.heartCreation {
+
+    position: relative;
+    width: 1050px;
+    height: 260px;
+    margin: 15px auto;
+
+}
+
+.heartGrid {
+
+    display: grid;
+
+    grid-template-columns: repeat(8, 90px);
+    grid-template-rows: repeat(2, 90px);
+
+    column-gap: 102px;
+    row-gap: 105px;
+
+    width: 1050px;
+    height: 250px;
+
+    justify-content: center;
+    align-content: center;
+
+    transform: translateY(-65px);
+
+}
+
+.heartGrid .heartShape {
+
+    position: relative;
+
+    left: 0;
+    top: 0;
+
+    width: 80px;
+    height: 80px;
+
+    margin: 0;
+  
+}
+
+.heartShape {
+
+    position: relative;
+    width: 60px;
+    height: 60px;
+    background: #ff4f81;
+
+    transform: rotate(-45deg) scale(0);
+
+    animation: 
+        createHeart 1s ease forwards,
+        heartPulse 2s ease-in-out infinite,
+        heartGlow 2s ease-in-out infinite;
+
+    filter: drop-shadow(0 0 8px rgba(255, 70, 130, 0.7))
+            drop-shadow(0 0 18px rgba(255, 100, 160, 0.5));
+
+}
+
+.heartShape:nth-child(1)  { animation-delay: 0s, 0s, 0s; }
+.heartShape:nth-child(2)  { animation-delay: 0s, 0.18s, 0s; }
+.heartShape:nth-child(3)  { animation-delay: 0s, 0.36s, 0s; }
+.heartShape:nth-child(4)  { animation-delay: 0s, 0.54s, 0s; }
+.heartShape:nth-child(5)  { animation-delay: 0s, 0.72s, 0s; }
+.heartShape:nth-child(6)  { animation-delay: 0s, 0.90s, 0s; }
+.heartShape:nth-child(7)  { animation-delay: 0s, 1.08s, 0s; }
+.heartShape:nth-child(8)  { animation-delay: 0s, 1.26s, 0s; }
+
+.heartShape:nth-child(9)  { animation-delay: 0s, 1.44s, 0s; }
+.heartShape:nth-child(10) { animation-delay: 0s, 1.62s, 0s; }
+.heartShape:nth-child(11) { animation-delay: 0s, 1.80s, 0s; }
+.heartShape:nth-child(12) { animation-delay: 0s, 1.98s, 0s; }
+.heartShape:nth-child(13) { animation-delay: 0s, 2.16s, 0s; }
+.heartShape:nth-child(14) { animation-delay: 0s, 2.34s, 0s; }
+.heartShape:nth-child(15) { animation-delay: 0s, 2.52s, 0s; }
+.heartShape:nth-child(16) { animation-delay: 0s, 2.70s, 0s; }
+
+.heartShape::before,
+.heartShape::after {
+
+    content:"";
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: #ff4f81;
+    border-radius: 50%;
+
+}
+
+.heartShape::before {
+
+    top: -40px;
+    left: 0;
+
+}
+
+.heartShape::after {
+
+    top: 0;
+    left: 40px;
+
+}
+ 
+.heartBurst {
+
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+
+}
+
+.heartBurst span {
+
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    font-size: 22px;
+    color: #ff4f81;
+    opacity: 0;
+
+    animation: heartBurst 5s ease-out forwards;
+
+}
+
+.heartBurst span:nth-child(1)  { --x: -150px; --y: -120px; }
+.heartBurst span:nth-child(2)  { --x: -100px; --y: -150px; }
+.heartBurst span:nth-child(3)  { --x: -40px;  --y: -170px; }
+.heartBurst span:nth-child(4)  { --x: 40px;   --y: -170px; }
+.heartBurst span:nth-child(5)  { --x: 100px;  --y: -150px; }
+.heartBurst span:nth-child(6)  { --x: 150px;  --y: -100px; }
+.heartBurst span:nth-child(7)  { --x: 170px;  --y: -30px; }
+.heartBurst span:nth-child(8)  { --x: 170px;  --y: 50px; }
+
+.heartBurst span:nth-child(9)  { --x: 130px;  --y: 120px; }
+.heartBurst span:nth-child(10) { --x: 70px;   --y: 170px; }
+.heartBurst span:nth-child(11) { --x: 0px;    --y: 170px; }
+.heartBurst span:nth-child(12) { --x: -70px;  --y: 150px; }
+.heartBurst span:nth-child(13) { --x: -130px; --y: 120px; }
+.heartBurst span:nth-child(14) { --x: -170px; --y: 50px; }
+.heartBurst span:nth-child(15) { --x: -170px; --y: -30px; }
+.heartBurst span:nth-child(16) { --x: -150px; --y: -100px; }
+
+.heartBurst span:nth-child(1) { animation-delay: 0s; }
+.heartBurst span:nth-child(2) { animation-delay: 0.06s; }
+.heartBurst span:nth-child(3) { animation-delay: 0.12s; }
+.heartBurst span:nth-child(4) { animation-delay: 0.18s; }
+.heartBurst span:nth-child(5) { animation-delay: 0.24s; }
+.heartBurst span:nth-child(6) { animation-delay: 0.30s; }
+.heartBurst span:nth-child(7) { animation-delay: 0.36s; }
+.heartBurst span:nth-child(8) { animation-delay: 0.42s; }
+
+.heartBurst span:nth-child(9)  { animation-delay: 0s; }
+.heartBurst span:nth-child(10) { animation-delay: 0.06s; }
+.heartBurst span:nth-child(11) { animation-delay: 0.12s; }
+.heartBurst span:nth-child(12) { animation-delay: 0.18s; }
+.heartBurst span:nth-child(13) { animation-delay: 0.24s; }
+.heartBurst span:nth-child(14) { animation-delay: 0.30s; }
+.heartBurst span:nth-child(15) { animation-delay: 0.36s; }
+.heartBurst span:nth-child(16) { animation-delay: 0.42s; }
+
+
+
+@keyframes heartBurst {
+
+    0% {
+
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+
+    }
+
+    10% {
+
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+
+    }
+
+    25% {
+
+        transform: 
+            translate(
+                calc(-50% + var(--x)),
+                calc(-50% + var(--y))
+
+            )
+
+            scale(1);
+        opacity: 1;
+
+    }
+
+    35% {
+
+        transform:
+            translate(
+                calc(-50% + var(--x)),
+                calc(-50% + var(--y))
+
+            )
+
+            scale(1);
+        opacity: 1;
+
+    }
+
+
+    50% {
+
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+
+    }
+
+    60% {
+
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+
+    }
+
+    75% {
+
+        transform:
+            translate(
+                calc(-50% + var(--x)),
+                calc(-50% + var(--y))
+
+            )
+            scale(1);
+        opacity: 1;
+
+    }
+
+    90% {
+
+        transform:
+            translate(
+                calc(-50% + var(--x)),
+                calc(-50% + var(--y))
+
+            )
+            scale(0.7);
+        opacity: 0.8;
+
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+
+    }
+
+}
+
+@keyframes createHeart {
+
+    0% {
+
+        transform: rotate(-45deg) scale(0);
+        opacity: 0;
+
+    }
+
+    60% {
+
+        transform: rotate(-45deg) scale(1.2);
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform: rotate(-45deg) scale(1);
+        opacity: 1;
+
+    }
+
+}
+
+@keyframes heartPulse {
+
+    0%, 100% {
+
+        transform: rotate(-45deg) scale(1);
+
+    }
+
+    50% {
+
+        transform: rotate(-45deg) scale(1.15);
+
+    }
+
+}
+
+@keyframes floatingHearts {
+
+    0% {
+
+        transform: translateY(25px);
+        opacity: 0;
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform: translateY(-35px);
+        opacity: 0;
+
+    }
+
+}
+
+#heartPopup p {
+
+    font-size: 25px;
+    margin-top: 40px;
+    color: #333;
+
+}
+
+@keyframes heartGlow {
+
+    0%, 100% {
+
+        filter: 
+            drop-shadow(0 0 6px rgba(255, 70, 130, 0.5))
+            drop-shadow(0 0 12px rgba(255, 100, 160, 0.3));
+
+    }
+
+    50% {
+
+        filter: 
+            drop-shadow(0 0 14px rgba(255, 70, 130, 0.9))
+            drop-shadow(0 0 30px rgba(255, 100, 160,0.7)); 
+
+    }
+
+}
+
+.miniBurstParticles {
+
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform-origin: center;
+    white-space: nowrap;
+    pointer-events: none;
+
+}
+
+.photoGiftCard {
+
+    width: min(9995px, 95vw);
+    height: 700px;
+    padding: 40px 35px 30px;
+
+    background-image: url("photo-background.jpg");
+    background-size: cover;
+    background-position: center; 
+
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+    overflow: hidden;
+
+}
+
+.photoGrid {
+
+    position: relative;
+    width: 100%;
+    height: 560px;
+    flex-shrink: 0;
+
+}
+
+.photoFrame {
+
+    position: absolute;
+    box-sizing: border-box;
+    border-radius: 10px;
+    border: 0px solid;
+    overflow: visible;
+
+}
+
+.photoFrame img {
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+}
+
+.photoOne {
+
+    width: 350px;
+    height: 300px;
+    left: 15px;
+    top: 20px;
+    transform: rotate(-4deg);
+
+}
+
+.photoTwo {
+
+    width: 350px;
+    height: 300px;
+    left: 375px;
+    top: 30px;
+    transform: rotate(3deg);
+
+}
+
+.photoThree {
+
+    width: 350px;
+    height: 300px;
+    right: 350px;
+    top: 25px;
+    transform: rotate(1.5deg);
+
+}
+
+.photoFour {
+
+    width: 350px;
+    height: 300px;
+    right: -10px;
+    top: 20px;
+    transform: rotate(-3deg);
+
+}
+
+.photoFive {
+
+    width: 350px;
+    height: 300px;
+    left: 180px;
+    top: 360px;
+    transform: rotate(-3deg);
+
+}
+
+.photoSix {
+
+    width: 370px;
+    height: 300px;
+    right: 110px;
+    top: 360px;
+    transform: rotate(2deg);
+
+}
+
+.photoPopup .photoGiftCard {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.photoHeart {
+
+    position: absolute;
+    top: -30px;
+    left: -29px;
+    font-size: 48px;
+
+}
+
+.photoSparkle {
+
+    position: absolute;
+    bottom: -20px;
+    right: 47px;
+    font-size: 48px;
+
+}
+
+.photoHeart {
+
+    position: absolute;
+    top: -30px;
+    left: -29px;
+    font-size: 48px;
+
+}
+
+.photoSparkle {
+
+    position: absolute;
+    bottom: -20px;
+    right: 47px;
+    font-size: 48px;
+
+}
+
+.photoHeart {
+
+    position: absolute;
+    top: -30px;
+    left: -29px;
+    font-size: 48px;
+
+}
+
+.photoSparkle {
+
+    position: absolute;
+    bottom: -20px;
+    right: 47px;
+    font-size: 48px;
+
+}
+
+.photoHeart {
+
+    position: absolute;
+    top: -30px;
+    left: -29px;
+    font-size: 48px;
+
+}
+
+.photoSparkle {
+
+    position: absolute;
+    bottom: -20px;
+    right: 47px;
+    font-size: 48px;
+
+}
+
+.photoHeart {
+
+    position: absolute;
+    top: -30px;
+    left: -29px;
+    font-size: 48px;
+
+}
+
+.photoSparkle {
+
+    position: absolute;
+    bottom: -20px;
+    right: 47px;
+    font-size: 48px;
+
+}
+
+.photoHeart {
+
+    position: absolute;
+    top: -35px;
+    left: -29px;
+    font-size: 48px;
+
+}
+
+.photoSparkle {
+
+    position: absolute;
+    bottom: -20px;
+    right: 47px;
+    font-size: 48px;
+
+}
+
+.photoText {
+
+    margin-top: 80px;
+
+    padding: 18px 25px;
+
+    font-size: 22px;
+    color: #333;
+
+    background: rgba(219, 219, 219, 0.4);
+
+    border-radius: 27px;
+
+    backdrop-filter: blur(2.5px);
+    -webkit-backdrop-filter: blur(2.5px);
+
+    border: 1.2px solid rgba(226, 225, 225, 0.4);
+
+    box-sizing: border-box;
+
+}
+
+#photoPopup .photoGiftCard {
+
+    animation: photoGiftOpen 0.7s ease-out forwards;
+
+}
+
+@keyframes photoGiftOpen {
+
+    0% {
+        transform: translateY(120px) scale(0.2);
+        opacity: 0;
+
+    }
+
+    60% {
+        transform: translateY(-15px) scale(1.05);
+        opacity: 1;
+
+    }
+
+    80% {
+        transform: translateY(5px) scale(0.98);
+        
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+
+    }
+
+}
+
+#photoPopup.closing .photoGiftCard {
+
+    animation: photoGiftClose 0.4s ease-in forwards;
+
+}
+
+@keyframes photoGiftClose {
+
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+
+    }
+
+    60% {
+        transform: translateY(-15px) scale(1.05);
+        opacity: 0.5;
+
+    }
+
+    100% {
+        transform: translateY(120px) scale(0.2);
+        opacity: 0;
+    }
+    
+}
+
+.photoFrame {
+
+    background: transparent !important;
+    box-shadow: none !important;
+
+}
+
+.photoFrame::before,
+.photoFrame::after {
+
+    content: none !important;
+
+}
+
+@keyframes giftPulse {
+
+    0%, 100% {
+
+        transform: scale(1);
+        filter: drop-shadow(0 0 2px rgba(255, 215, 100, 0.25));
+
+    }
+
+    50% {
+
+        transform: scale(1.045);
+        filter: drop-shadow(0 0 20px rgba(255, 215, 100, 0.9));
+
+    }
+
+} 
+
+#particleBackground {
+
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+
+}
+
+.backgroundParticle {
+
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0.8;
+    box-shadow: 0 0 15px currentcolor, 0 0 25px currentColor;
+    animation: particleFall 6s linear infinite;
+
+}
+
+@keyframes particleFall {
+
+    0% {
+
+        transform: translateY(0, -10px);
+        opacity: 0;
+
+    }
+
+    10% {
+
+        opacity: 1;
+
+    }
+
+    50% {
+
+        transform: translate(50px, 50vh);
+        opacity: 0.8;
+
+    }
+
+    100% {
+
+        transform: translateY(-40, 100vh);
+        opacity: 0;
+
+    }
+
+}
+
+h1,
+body > button,
+#giftMessage {
+
+    position: relative;
+    z-index: 1;
+
+}
+
+#balloonPopup {
+
+    position: fixed;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 0, 20);
+    z-index: 1000;
+
+}
+
+.balloonArea {
+
+    position: relative;
+    width: 700px;
+    height: 500px;
+    max-width: 90vh;
+
+}
+
+.balloon {
+
+    position: absolute;
+    width: 78px;
+    height: 98px;
+    border-radius: 50% 50% 48% 48%;
+    font-size: 0;
+
+    background: radial-gradient(
+
+        circle at 30% 25%,
+        white 0%,
+        #ff8acb 8%,
+        #ff3d9a 35%,
+        #c21875 75%,
+        #7a104f 100%
+ 
+    );
+
+    box-shadow:
+        inset -10px -12px 18px rgba(0, 0, 0, 0.25),
+        0 0 18px rgba(255, 61, 154, 0.7);
+
+    cursor: pointer;
+    user-select: none;
+    animation: balloonFloat 2.5s ease-in-out infinite;
+
+}
+
+.balloonOne {
+
+    animation-delay: 0s;
+
+}
+
+.balloonTwo {
+
+    animation-delay: 0.3s;
+    
+}
+
+.balloonThree {
+
+    animation-delay: 0s;
+    
+}
+
+.balloonFour {
+
+    animation-delay: 0.3s;
+    
+}
+
+.balloonFive {
+
+    animation-delay: 1s;
+    
+}
+
+.balloon::before {
+
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 10px;
+    background: #7a104f;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    border-radius: 4px;
+
+}
+
+.balloonOne {
+
+    left: 2%;
+    top: 20%;
+
+}
+
+.balloonTwo {
+
+    left: 22%;
+    top: 20%;
+    
+}
+
+.balloonThree {
+
+    left: 42%;
+    top: 20%;
+    
+}
+
+.balloonFour {
+
+    left: 62%;
+    top: 20%;
+    
+}
+
+.balloonFive {
+
+    left: 82%;
+    top: 20%;
+    
+}
+
+@keyframes balloonFloat {
+
+    0%, 100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-18px);
+
+    }
+
+}
+
+.balloon.popped {
+
+    animation: balloonPop 0.35s ease forwards;
+
+}
+
+@keyframes balloonPop {
+
+    0% {
+
+        transform: scale(1);
+        opacity: 1;
+
+    }
+
+    60% {
+
+        transform: scale(1.35);
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform: scale(0);
+        opacity: 0;
+
+    }
+
+}
+
+
+.balloonMessage {
+
+    position: fixed;
+    width: 220px;
+    height: 100px;
+    top: 35%;
+    left: 50%;
+    z-index: 10;
+
+    margin-top: 10px;
+    padding: 15px 25px;
+
+    left: auto;
+    right: auto;
+
+    box-sizing: border-box;
+
+    background: #252529;
+    color: white;
+
+    border: 1px solid #ff9a04;
+    border-radius: 5px;
+
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: center;
+
+    box-shadow: 
+        0 0 4px #ff4797,
+        0 0 10px #ff63be,
+        0 0 15px rgba(255, 111, 190, 0.637);
+
+    animation: messageDrops 0.5s ease forwards;
+
+    opacity: 0;
+    transform: translateY(-40px) scale(0.8);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+
+    transform-origin: top center;
+
+}   
+
+.balloonMessage.show {
+
+    opacity: 1;
+    transform: translateY(0) scale(1);
+
+}
+
+@keyframes messageDrops {
+
+    0% {
+
+        transform: translateY(-30px);
+        opacity: 0;
+
+    }
+
+    100% {
+
+        transform: translateY(0);
+        opacity: 1;
+
+    }
+
+}
+
+.popParticles {
+
+    position: fixed;
+    width: 14px;
+    height: 14px;
+    background: var(--particleColor);
+    clip-path: polygon(
+
+        50% 0%,
+        61% 38%,
+        100% 50%,
+        61% 62%,
+        50% 100%,
+        39% 62%,
+        0% 50%,
+        39% 38%
+
+    );
+
+    box-shadow: 0 0 8px var(--particleColor);
+    pointer-events: none;
+    z-index: 9999;
+
+}
+
+.miniGift.popOpen {
+
+    animation: giftOpenPop 0.6s ease forwards !important;
+
+}   
+
+@keyframes giftOpenPop {
+
+    0% {
+
+        transform: scale(1);
+
+    }
+
+    35% {
+
+        transform: scale(1.35);
+
+    }
+
+    60% {
+
+        transform: scale(0.9);
+
+    }
+
+    80% {
+
+        transform: scale(1.12);
+
+    }
+
+    100% {
+
+        transform: scale(1);
+
+    }
+
+}
+
+#photoPopup .photoFrame {
+
+    perspective: 1000px;
+    cursor: pointer;
+
+}
+
+#photoPopup .photoFlipInner {
+
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateY(180deg);
+    transition: transform 0.75s ease;
+
+}
+
+#photoPopup .photoFront,
+#photoPopup .photoBack {
+
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border-radius: 10px;
+    backface-visibility: hidden;
+    -webkit-backface-visiblity: hidden;
+
+}
+
+#photoPopup .photoFront {
+
+    overflow: hidden;
+
+}
+
+#photoPopup .photoFront img {
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+}
+
+#photoPopup .photoBack {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ff96c2, #e5d7ff, #fff0f6);
+    border: 3px solid white;
+    box-shadow: 0 6px 18px rgba(255, 105, 180, 0.25);
+    font-size: 40px;
+    transform: rotateY(180deg);
+
+}
+
+#photoPopup .photoFrame.revealed .photoFlipInner {
+
+    transform: rotateY(0deg);
+
+}
+
+#photoPopup .photoFront {
+
+    overflow: visible;
+
+}
+
+#photoPopup .photoFront img {
+
+    border-radius: 10px;
+
+}
+
+.balloonMessage.floating {
+
+    animation: balloonMessageFloat 1.8s ease-in-out infinite;
+
+}
+
+@keyframes balloonMessageFloat {
+
+    0%, 100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-25px);
+
+    }
+
+}
+
+.giftCloseButton {
+
+    position: absolute;
+    top: -10px;
+    right: 10px;
+
+    background: transparent;
+    border: none;
+    border-radius: 50px;
+    box-shadow: none;
+    
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: bold;
+
+    text-shadow: 0 0 8px #ff4fa3, 0 0 16px #ff4fa3;
+    opacity: 1;
+    cursor: pointer;
+    z-index: 9999;
+
+}
+
+.giftButton:hover {
+
+    background: white;
+    transform: scale(1.08);
+
+}
+
+.giftCloseButton {
+
+    display: none;
+
+}
+
+#heartPopup .giftCloseButton,
+#fifthMessageBox .giftCloseButton,
+#balloonPopup .giftCloseButton,
+#photoPopup .giftCloseButton {
+
+    display: flex;
+
+}
+
+#letterBackdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 0, 20, 0.8);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 2000;
+}
+
+#letterBackdrop.opening {
+    display: block;
+    opacity: 1;
+}
+
+.fourthGiftBox {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1250px;
+    height: 710px;
+    min-height: 0;
+
+    z-index: 2001;
+    perspective: 1000px;
+
+    background-image: url("Letter-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 1px solid #dba6ff;
+    border-radius: 10px;
+    padding: 25px;
+    box-sizing: border-box;
+    box-shadow: 
+
+        0 0 20px rgba(180, 80, 255, 0.7),
+        0 0 45px rgba(120, 50, 255, 0.4);
+      
+    overflow: hidden;
+
+}
+
+.fourthGiftBox.open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.fourthGiftBackground {
+
+    display: none;
+
+}
+
+.paperReveal {
+    position: relative;
+    z-index: 2;
+    
+    left: -38px;
+    width: 42%;
+    height: 79%;
+    min-height: 0;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    
+    padding: 25px 20px;
+    overflow-y: auto;
+
+    background: #ffe8cc;
+    border: 1.5px solid #000000 !important;
+    border-radius: 10px;
+
+    clip-path: polygon(
+        0 0,
+        92.9% 0,
+        100% 7%,
+        100% 100%,
+        0 100%
+
+    );
+
+    box-shadow: 0 18px 25px rgba(15, 0, 35, 0.35);
+
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+
+}
+
+.paperReveal::after {
+
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 6.5%;
+    aspect-ratio: 1;
+    background: transparent;
+    border: 1.5px solid #000000 !important;
+    border-bottom-left-radius: 6px;
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+    pointer-events: none;
+
+}
+
+.fourthGiftBox.open .paperReveal {
+    animation: letterUnroll 1.2s ease-out forwards;
+}
+
+@keyframes letterUnroll {
+    0% {
+        transform: scaleY(0);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scaleY(1.03);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+.paperReveal p {
+
+    color: #0f0c11;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.55;
+    text-align: left;
+    overflow-wrap: anywhere;
+    font-style: italic;
+    
+}
+
+.paperRoll {
+    position: absolute;
+    z-index: 3;
+    left: -5px;
+    right: -5px;
+    top: -8px;
+    height: 18px;
+    border-radius: 10px;
+    background: linear-gradient(
+        to bottom,
+        #fff3d4,
+        #d8b77c,
+        #fff0ce
+    );
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+#fourthLetter #closeLetterButton {
+    position: absolute !important;
+
+    top: 5px !important;
+    right: 5px !important;
+    left: auto !important;
+    bottom: auto !important;
+
+    margin: 0 !important;
+    transform: none !important;
+
+    display: none;
+    z-index: 9999;
+}
+
+#fourthLetter #closeLetterButton.visible {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#closeLetterButton.visible {
+    display: flex;
+}
+
+#unrollingLetterButton {
+    display: none !important;
+}
+
+#fifthGiftCard {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    min-width: 80px;
+    flex: 0 0 80px;
+    position: relative;
+    gap: 15px;
+
+}
+
+#fifthGiftCard .miniGift {
+
+    font-size: 60px;
+
+}
+
+#photoPopup .giftCloseButton,
+#heartPopup .giftCloseButton {
+
+    color: black;
+}
+
+
+#diaryBackdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 0, 20, 0.88);
+    perspective: 1600px;
+}
+
+#diaryBackdrop.diaryVisible {
+    display: flex;
+    animation: diaryBackdropIn 0.4s ease forwards;
+}
+
+@keyframes diaryBackdropIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#diaryPopup {
+    position: relative;
+    width: min(700px, 96vw);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 12px;
+    box-sizing: border-box;
+}
+
+.diaryBook {
+    position: relative;
+    width: min(700px, 90vw);
+    height: min(500px, 72vh);
+    min-height: 320px;
+    perspective: 1600px;
+    transform-style: preserve-3d;
+    opacity: 1;
+    translate: 0 0;
+}
+
+.diaryFrontCover {
+
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: calc(55% + 5.5px);
+    height: 100%;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        100deg,
+        #4c281b 0%,
+        #895b3d 45%,
+        #70452e 80%,
+        #4c2b20 100%
+
+    );
+
+    border: 3px solid #4b2a1d;
+    border-radius: 0 8px 8px 0;
+
+    box-shadow:
+        
+        inset 5px 0 8px rgba(255, 220, 170, 0.12),
+        inset -5px 0 12px rgba(0, 0, 0, 0.25);
+
+    transform-origin: left center;
+    transform: rotate(0deg);
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+
+    z-index: 10;
+
+}
+
+#diaryBackdrop.diaryVisible .diaryFrontCover {
+
+    animation: diaryCoverOpen 2.8s ease-in-out 0.5s forwards;
+
+}
+
+@keyframes diaryCoverOpen {
+
+    0% {
+
+        transform: rotateY(1deg);
+        z-index: 10;
+
+    }
+
+    100% {
+
+        transform: rotateY(-180deg);
+        z-index: 1;
+        
+    }
+
+}
+
+.diaryPage {
+    position: absolute;
+    top: 4px;
+    left: calc(50% - 5px);
+    width: calc(55% + 5.5px);
+    height: calc(100% - 8px);
+    box-sizing: border-box;
+
+    background:
+
+    radial-gradient(
+        ellipse at 50% 40%,
+        rgba(255, 255, 255, 0.45),
+        transparent 75%
+    );
+
+    border: 1px solid #e6ddcb;
+    border-radius: 0 8px 8px 0;
+
+    transform-origin: left center;
+    transform: rotateY(0deg);
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+
+    cursor: pointer;
+    transition: transform 1500ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+
+.diaryPage1 { z-index: 7; }
+.diaryPage2 { z-index: 6; }
+.diaryPage3 { z-index: 5; }
+.diaryPage4 { z-index: 4; }
+.diaryPage5 { z-index: 3; }
+.diaryPage6 { z-index: 2; }
+
+.diaryBackCover {
+
+    z-index: 1 !important;
+    
+}
+
+.diaryPage.flipped {
+    transform: rotateY(-180deg);
+    pointer-events: none;
+}
+
+.diaryCoverLable {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    width: 80%;
+    min-height: 80px;
+    padding: 10px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translate(-50%, -50%);
+    background: #f5d2e1;
+    border: 2px dotted #000;
+    border-radius: 5px;
+}
+
+.diaryCoverLable span {
+    color: #754257;
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 3vw, 27px);
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+#closeDiaryButton {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-size: 25px;
+}
+
+@media (max-width: 480px) {
+    .diaryBook {
+        width: 90vw;
+        height: 65vh;
+        min-height: 280px;
+    }
+}
+
+.diaryPage {
+
+    overflow: hidden;
+    transform-style: preserve-3d;
+    border-radius: 3px 9px 9px 3px;
+
+    box-shadow:
+    
+        2px 2px 5px rgba(70, 45, 20, 0.12),
+        inset 3px 0 6px rgba(120, 90, 50, 0.08);
+
+    transition:
+    
+        transform 900ms cubic-bezier(0.45, 0, 0.25, 1),
+        border-radius 900ms ease,
+        clip-path 900ms ease,
+        box-shadow 900ms ease;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        0 100%
+
+    );  
+
+}
+
+
+.diaryPage.flipped {
+
+    transform: rotateY(-180deg);
+    pointer-events: none;
+    border-radius: 8px 3px 3px 8px;
+    
+    clip-path: polygon(
+        0 2%,
+        94% 0,
+        100% 18%,
+        94% 50%,
+        100% 82%,
+        94% 100%,
+        0 98%
+
+    );
+
+    box-shadow:
+    
+        -3px 3px 8px rgba(50, 30, 15, 0.18),
+        inset -4px 0 8px rgba(120, 90, 50, 0.12);
+
+}
+
+.diaryPage.flipped::before {
+
+    opacity: 1;
+    transform: translateX(100%);
+
+}
+
+.diaryPage.flipped::after {
+
+    opacity: 1;
+
+}
+
+.diaryPage {
+    clip-path: none !important;
+}
+
+.diaryPage.flipped {
+    clip-path: none !important;
+    border-radius: 4px 8px 8px 4px;
+}
+
+#diaryBackdrop.diaryVisible .diaryCoverLable {
+
+    animation: hideDiaryLabel 0.3s ease forwards;
+    animation-delay: 1.5s;
+
+}
+
+@keyframes hideDiaryLabel {
+
+    from {
+
+        opacity: 1;
+
+    }
+
+    to {
+
+        opacity: 0;
+        visibility: hidden;
+
+    }
+
+}
+
+.diaryBook {
+    position: relative;
+}
+
+.diaryFrontCover {
+    background:
+        radial-gradient(
+            ellipse at 25% 20%,
+            rgba(255, 220, 175, 0.16),
+            transparent 55%
+        ),
+        repeating-linear-gradient(
+            12deg,
+            rgba(255, 255, 255, 0.018) 0px,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 2px,
+            transparent 5px
+        ),
+        linear-gradient(
+            110deg,
+            #3b2018 0%,
+            #75452f 22%,
+            #986747 48%,
+            #70432e 76%,
+            #3c2119 100%
+        );
+
+    border: 4px solid #3b2118;
+    box-shadow:
+        inset 3px 0 8px rgba(255, 226, 185, 0.17),
+        inset -7px 0 14px rgba(0, 0, 0, 0.28),
+        5px 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.diaryPage {
+    
+    background-color: #fbeac8;
+    background-image:
+        radial-gradient(
+            ellipse at 50% 40%,
+            rgba(255, 255, 255, 0.45),
+            transparent 75%
+        );
+
+    border-color: #dfd0b5;
+}
+
+
+.diaryPage {
+    box-shadow:
+        2px 3px 7px rgba(55, 36, 20, 0.13),
+        inset 5px 0 10px rgba(125, 92, 54, 0.055),
+        inset -2px 0 5px rgba(125, 92, 54, 0.04);
+}
+
+.diaryCoverLable {
+    background: linear-gradient(
+        135deg,
+        #f5e4c9,
+        #e8cda9
+    );
+
+    border: 1px solid #b18b60;
+    border-radius: 3px;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.2),
+        inset 0 0 0 4px rgba(255, 255, 255, 0.18);
+}
+
+.diaryCoverLable span {
+    color: #65432f;
+    letter-spacing: 1px;
+}
+
+#closeDiaryButton {
+    background: transparent;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.diaryPage::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        rgba(70, 45, 25, 0.16),
+        transparent 18%,
+        transparent 75%,
+        rgba(70, 45, 25, 0.08)
+    );
+    opacity: 0;
+    transition: opacity 500ms ease;
+}
+
+.diaryPage.flipped::before {
+    opacity: 1;
+}
+
+#openDiaryButton {
+
+    position: fixed;
+    top: calc(50% + min(250px, 36vh) + 15px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3100;
+
+    box-sizing: border-box;
+
+    padding: 10px 22px;
+    border: 2px solid #c7a900ef;
+    border-radius: 15px;
+    background: #000000;
+    color: #c7a900ef;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+
+}
+
+
+.diaryPage,
+.diaryPage1,
+.diaryPage2,
+.diaryPage3,
+.diaryPage4,
+.diaryPage5,
+.diaryPage6 {
+    
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+
+}
+
+.diaryFrontCover {
+
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+
+}
+
+.diaryFrontCover {
+
+    translate: -5px 0;
+
+}
+
+.diaryBackCover {
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: calc(55% + 5.5px);
+    margin-left: auto;
+    margin-right: auto;
+    height: 100%;
+    box-sizing: border-box;
+
+    background:
+    
+        radial-gradient(
+
+            ellipse at 25% 20%,
+            rgb(255, 210, 175, 0.16),
+            transparent 55%
+
+        ),
+
+        repeating-linear-gradient(
+            12deg,
+            rgba(255, 255, 255, 0.018) 0px,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 2px,
+            transparent 5px
+
+        ),
+
+        linear-gradient(
+
+            110deg,
+            #3b2018 0%,
+            #75452f 22%,
+            #986747 48%,
+            #70432e 76%,
+            #3c2119 100%
+            
+        );
+
+    border: 4px solid #3b2118;
+    border-radius: 0 8px 8px 0;
+    
+    box-shadow:
+    
+        inset 3px 0 8px rgba(255, 226, 185, 0.17),
+        inset -7px 0 14px rgba(0, 0, 0, 0.28),
+        5px 8px 22px rgba(0, 0, 0, 0.25);
+
+    z-index: 1;
+
+}
+
+.diaryArrow {
+
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 100;
+    display: none;
+    padding: 10px;
+
+}
+
+.diaryNext {
+
+    left: calc(60% + min(350px, 45vw) - 60px);
+    right: auto;
+
+}
+
+.diaryPrev {
+
+    right: calc(60% + min(350px, 45vw) - 60px);
+    left: auto;
+
+}
+
+
+.diaryFrontCover {
+    background:
+        radial-gradient(
+            ellipse at 28% 18%,
+            rgba(255, 220, 175, 0.20),
+            transparent 48%
+        ),
+        repeating-linear-gradient(
+            115deg,
+            rgba(255, 255, 255, 0.025) 0px,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 2px,
+            transparent 5px
+        ),
+        repeating-linear-gradient(
+            8deg,
+            rgba(35, 15, 8, 0.045) 0px,
+            transparent 2px,
+            transparent 7px
+        ),
+        linear-gradient(
+            110deg,
+            #3b2018 0%,
+            #75452f 22%,
+            #986747 48%,
+            #70432e 76%,
+            #3c2119 100%
+        );
+
+    border: 4px solid #3b2118;
+    border-radius: 0 9px 9px 0;
+
+    box-shadow:
+        inset 4px 0 9px rgba(255, 226, 185, 0.19),
+        inset -8px 0 15px rgba(0, 0, 0, 0.32),
+        inset 0 0 22px rgba(0, 0, 0, 0.15),
+        5px 9px 18px rgba(0, 0, 0, 0.22);
+}
+
+.diaryFrontCover::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border-radius: 0 5px 5px 0;
+    pointer-events: none;
+
+    background:
+        repeating-radial-gradient(
+            circle at 30% 40%,
+            rgba(255, 230, 200, 0.07) 0px,
+            rgba(255, 230, 200, 0.07) 1px,
+            transparent 2px,
+            transparent 5px
+        );
+
+    opacity: 0.45;
+    mix-blend-mode: soft-light;
+}
+
+.diaryFrontCover::after {
+    content: "";
+    position: absolute;
+    inset: 12px 10px 12px 12px;
+    border: 1px dashed rgba(238, 204, 165, 0.48);
+    border-radius: 0 4px 4px 0;
+    pointer-events: none;
+}
+
+.diaryBackCover {
+    background:
+        radial-gradient(
+            ellipse at 28% 18%,
+            rgba(255, 220, 175, 0.18),
+            transparent 48%
+        ),
+        repeating-linear-gradient(
+            115deg,
+            rgba(255, 255, 255, 0.025) 0px,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 2px,
+            transparent 5px
+        ),
+        linear-gradient(
+            110deg,
+            #3b2018 0%,
+            #75452f 22%,
+            #986747 48%,
+            #70432e 76%,
+            #3c2119 100%
+        );
+
+    box-shadow:
+        inset 4px 0 9px rgba(255, 226, 185, 0.17),
+        inset -8px 0 15px rgba(0, 0, 0, 0.32),
+        5px 9px 22px rgba(0, 0, 0, 0.3);
+}
+
+.diaryPage {
+    box-shadow:
+        2px 3px 7px rgba(55, 36, 20, 0.16),
+        inset 5px 0 10px rgba(125, 92, 54, 0.07),
+        inset -3px 0 6px rgba(125, 92, 54, 0.06);
+}
+
+.diaryBook::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: -20px;
+    height: 25px;
+
+    background: rgba(0, 0, 0, 0.48);
+    border-radius: 50%;
+    filter: blur(16px);
+
+    opacity: 0.2;
+    transform: scaleX(0.55);
+    transform-origin: center;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.diaryBook.diaryDropping::after {
+    animation: diaryGroundShadow 1.7s ease-out both;
+}
+
+@keyframes diaryGroundShadow {
+
+    0% {
+        opacity: 0;
+        transform: scaleX(0.35);
+        filter: blur(20px);
+    }
+
+    45% {
+        opacity: 0.12;
+        transform: scaleX(0.65);
+        filter: blur(18px);
+    }
+
+    78% {
+        opacity: 0.55;
+        transform: scaleX(1.05);
+        filter: blur(10px);
+    }
+
+    90% {
+        opacity: 0.38;
+        transform: scaleX(0.92);
+        filter: blur(13px);
+    }
+
+    100% {
+        opacity: 0.28;
+        transform: scaleX(0.88);
+        filter: blur(15px);
+    }
+}
+
+.diaryContent {
+
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 18px;
+    box-sizing: border-box;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    color: #000000;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+}
+
+.diaryContent h4 {
+
+    text-align: center;
+    font-size: 20px;
+    margin: 6.5px 0;
+    color: #000000;
+
+}
+
+.diaryContent p {
+
+    font-size: 15px;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 15px;
+    text-align: center;
+    margin: 55px 0;
+    color: #000000;
+    font-style: italic;
+
+}
+
+.diaryPhoto {
+
+    position: absolute;
+    width: 75%;
+    height: auto;
+    object-fit: cover;
+    border: 2px solid #734b00;
+
+}
+
+.diaryPage1.flipped { z-index: 2; }
+.diaryPage2.flipped { z-index: 3; }
+.diaryPage3.flipped { z-index: 4; }
+.diaryPage4.flipped { z-index: 5; }
+.diaryPage5.flipped { z-index: 6; }
+.diaryPage6.flipped { z-index: 7; }
+
+.diaryContent {
+
+    opacity: 1;
+    transition: opacity 0.2s ease 0.25s;
+
+}
+
+.diaryPage.flipped .diaryContent {
+
+    opacity: 0;
+    pointer-events: none;
+
+}
+
+#diaryNextButton,
+#diaryPrevButton {
+
+    display: none;
+
+}
+
+#diaryNextButton,
+#diaryPrevButton {
+
+    opacity: 0;
+    transform: translateY(15px) scale(0.8);
+    transition: 
+
+        opacity 0.5s ease,
+        transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+}
+
+#diaryNextButton.arrowReady,
+#diaryPrevButton.arrowReady {
+
+    opacity: 1;
+    transform: translateY(0) scale(1);
+
+}
+
+.diaryPage5 .diaryPhoto {
+
+    position: absolute;
+    width: 300px;
+    height: 44%;
+    object-fit: cover;
+    object-position: center;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 2px solid #734b00;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+}
+
+.diaryContent {
+
+    position: absolute;
+
+}
+
+.diaryEmoji {
+
+    position: absolute;
+    z-index: 2;
+    transform: rotateX(1deg);
+
+}
+
+.p5-1 {
+
+    top: 29%;
+    right: 19%;
+    font-size: 20px !important;
+
+}
+
+
+
+.diaryContent p,
+.diaryContent h3 {
+
+    color: #000000 !important;
+    
+}
+
+.diaryPage1 .diaryContent p {
+
+    line-height: 29px;
+    margin-top: 49px;
+    margin-bottom: 51px;
+
+}
+
+.diaryPage2 .diaryContent p {
+
+    line-height: 25px;
+    margin-top: 20px;
+     
+}
+
+.diaryPage3 .diaryContent p {
+
+    line-height: 29px;
+    margin-top: 50px;;
+     
+}
+
+.diaryPage4 .diaryContent p {
+
+    line-height: 26px;
+    margin-top: 50px;
+     
+}
+
+.diaryPage5 .diaryContent p {
+
+    line-height: 20px;
+    margin-top: 65%;
+     
+}
+
+.diaryPage6 .diaryContent {
+
+    background-image: url("Page6Img.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.8;
+
+}
+
+.diaryPage {
+
+    transition: transform 2000ms ease !important;
+
+}
+
+.diaryPage6 .diaryContent {
+
+    position: relative;
+
+}
+
+.Page6TextBox {
+
+    position: absolute;
+    padding: 15px;
+    box-sizing: border-box;
+
+    background: transparent;
+    backdrop-filter: blur(1.8px);
+    -webkit-backdrop-filter: blur(1.8px);
+
+    border: 0.5px solid transparent;
+    border-radius: 10px;
+
+    color: white;
+    overflow: hidden;
+    text-align: center;
+
+}
+
+.boxOne {
+
+    top: -1%;
+    left: 2%;
+    width: 65%;
+    height: 35%;
+
+}
+
+.boxTwo {
+
+    bottom: 1%;
+    right: 4%;
+    width: 65%;
+    height: 40%;
+
+}
+
+.diaryCoverLable {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        115deg,
+        #a9782c 0%,
+        #d9b45e 25%,
+        #f4dfa0 42%,
+        #c99a3e 55%,
+        #b17c2e 100%
+
+    );
+
+    border: 2px solid #8b642b;
+    border-radius: 5px;
+
+    box-shadow:
+        0 3px 7px rgba(0, 0, 0, 0.5),
+        inset 0 2px 3px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 5px rgba(83, 48, 10, 0.45);
+
+    position: relative;
+
+}
+
+.diaryCoverLable span {
+
+    position: relative;
+    display: block;
+    transform: none;
+
+    background: transparent;
+    border: none;
+    color: #55351c;
+
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 3vw, 27px);
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: center;
+
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.45);
+
+}
+
+.diaryPage6 .Page6TextBox p {
+
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 15px;
+    font-weight: normal;
+    font-style: bold;
+    
+    line-height: 1;
+    letter-spacing: 0.5px;
+    word-spacing: 1px;
+
+    color: #000;
+    text-align: center;
+
+    margin: 0;
+    padding: 0;
+
+}
+
+#giftMessage {
+
+    box-sizing: border-box;
+    height: auto;
+    overflow: hidden;
+    transition: height 1s cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+#extraGifts {
+
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+#giftArea {
+
+    width: 100%;
+    justify-content: center;
+
+}
+
+#extraGifts .miniGiftBox {
+
+    display: none;
+
+}
+
+#extraGifts .miniGiftBox.active {
+
+    display: flex;
+
+}
+
+#extraGifts .miniGiftBox.giftSlideIn {
+
+    animation: giftSlideIn 1s ease both;
+
+} 
+
+
+#extraGifts .miniGiftBox.giftSlideOut {
+
+    animation: giftSlideOut 1s ease both;
+
+} 
+
+@keyframes giftSlideIn {
+
+    from {
+
+        opacity: 0;
+        transform: translateX(500px);
+
+    }
+    to {
+
+        opacity: 1;
+        transform: translateX(0);
+
+    }
+
+}
+
+@keyframes giftSlideOut {
+
+    from {
+
+        opacity: 1;
+        transform: translateX(0);
+
+    }
+    to {
+
+        opacity: 0;
+        transform: translateX(-500px);
+
+    }
+
+}
+
+#giftArea {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+
+}
+
+body {
+
+    transition: background 1.4s ease;
+
+}
+
+body.pinkBirthdayTheme {
+
+    background: linear-gradient(135deg, #ffe0ed, #ffc1dc, #fff0f6);
+
+}
+
+#giftMessage {
+
+    transform-style: preserve-3d;
+    perspective: 1200px;
+
+}
+
+#giftMessage.pinkFlip {
+
+    animation: giftVerticalFlip 1.8s cubic-bezier(0.65, 0, 0.35, 1);
+
+}
+
+@keyframes giftFlipVertical {
+
+    0% {
+
+        transform: rotateX(0deg);
+        background: rgba(39, 21, 174, 0.982);
+
+    }
+
+    45% {
+
+        transform: rotateX(90deg);
+        background: #f8a8ca;
+
+    }
+
+    55% {
+
+        transform: rotateX(90deg);
+        background: #f8a8ca;
+
+    }
+
+    100% {
+
+        transform: rotateX(360deg);
+        background: #ffb6d5;
+    }
+    
+}
+
+.pinkParticle {
+
+    position: fixed;
+    top: -30px;
+    z-index: 9999;
+    pointer-events: none;
+    font-size: 20px;
+    animation: pinkParticleFall 3.5s ease-in forwards;
+
+}
+
+body.pinkBirthdayTheme {
+
+    background: linear-gradient(135deg, #180014, #43002f, #10000f, #30001f);
+    background-size: 300% 300%;
+    animation: darkBackground 12s ease-in-out infinite;
+}
+
+
+body.pinkBirthdayTheme #giftMessage {
+
+    background: linear-gradient(145deg, #4b0038, #79004f, #350027) !important;
+    color: #fff2fa;
+    border: 1px solid rgba(255, 130, 200, 0.45);
+    box-shadow: 0 15px 45px rgba(255, 0, 130, 0.25);
+
+}
+
+#giftMessage.pinkFlip {
+
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    animation: pinkCardFlip 1.5s linear forwards;
+    will-change: transform;
+    backface-visibility: hidden;
+
+}
+
+@keyframes pinkCardFlip {
+
+    0% {
+
+        transform: perspective(1800px) rotateX(0deg);
+    }
+    25% {
+
+        transform: perspective(1800px) rotateX(90deg);
+
+    }
+    50% {
+
+        transform: perspective(1800px) rotateX(180deg);
+
+    }
+    75% {
+
+        transform: perspective(1800px) rotateX(270deg);
+
+    }
+    100% {
+
+        transform: perspective(1800px) rotateX(360deg);
+
+    }   
+
+}
+
+.pinkParticle {
+
+    position: fixed;
+    top: -30px;
+    z-index: 9999;
+    pointer-events: none;
+    font-size: 20px;
+    animation: pinkParticleFall 3.5s ease-in forwards;
+
+}
+
+@keyframes pinkParticleFall {
+
+    0% {
+
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+
+    }
+    15% {
+
+        opacity: 1;
+
+    }
+    100% {
+
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+
+    }
+
+}
+
+#body {
+
+    transition: background 900ms ease-in-out;
+
+}
+
+#giftMessage {
+
+    transition: 
+        
+        background 900ms ease-in-out,
+        box-shadow 900ms ease-in-out,
+        border-color 900ms ease-in-out;
+
+}
+
+#giftMessage.pinkFlip::after {
+
+    content: " THANKS for visiting LOVE You sooo much 💌";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Copper Black", "Fraunces", serif;
+    font-size: 70px;
+    font-weight: 1000;
+    letter-spacing: -1;
+    opacity: 0;
+    animation: newTextAppear 0.4s ease forwards;
+    animation-delay: 1s;
+
+}
+
+@keyframes newTextAppear {
+
+    to{ opacity: 1; }
+    
+}
+
+#giftMesage.pinkFlip {
+
+    position: relative;
+
+}
+
+#giftMessage.pinkFlip > * {
+     
+    visibility: hidden !important;
+
+}
+
+.balloon {
+
+    width: 150px;
+    height: 150px;
+    gap: 10px;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+
+}
+
+.balloon::before {
+
+    display: none;
+
+}
+
+.balloon img {
+
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    cursor: pointer;
+
+}
+
+.balloonPopupSubInstruction {
+
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    color: rgba(246, 237, 237, 0.877);
+    text-align: center;
+    font-size: 18px;
+    margin-top: 5px;
+
+}
